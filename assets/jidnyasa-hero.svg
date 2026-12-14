@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">Jidnyasa Patil — AI/ML and Full-Stack Developer</title>
+  <desc id="desc">A cinematic burgundy hero with subtle animated gradients, a technical grid, orbital geometry, and an illuminated underline.</desc>
+  <defs>
+    <linearGradient id="jp-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10070C"/>
+      <stop offset=".55" stop-color="#190B12"/>
+      <stop offset="1" stop-color="#451126"/>
+    </linearGradient>
+    <linearGradient id="jp-glow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#701A3D" stop-opacity="0"/>
+      <stop offset=".48" stop-color="#C77B9B" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#701A3D" stop-opacity="0"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0;-1 0" dur="9s" repeatCount="indefinite"/>
+    </linearGradient>
+    <radialGradient id="jp-orb">
+      <stop offset="0" stop-color="#C77B9B" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#C77B9B" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="jp-grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" fill="none" stroke="#E5B5C7" stroke-opacity=".075" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1.1" fill="#E5B5C7" fill-opacity=".18"/>
+    </pattern>
+    <filter id="jp-soft-glow" x="-50%" y="-200%" width="200%" height="500%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <mask id="jp-fade">
+      <linearGradient id="jp-mask-grad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="white"/>
+        <stop offset="1" stop-color="#777"/>
+      </linearGradient>
+      <rect width="1200" height="430" fill="url(#jp-mask-grad)"/>
+    </mask>
+  </defs>
+
+  <rect width="1200" height="430" rx="18" fill="url(#jp-bg)"/>
+  <rect width="1200" height="430" rx="18" fill="url(#jp-grid)"/>
+  <circle cx="1010" cy="115" r="260" fill="url(#jp-orb)"/>
+  <circle cx="1010" cy="115" r="154" fill="none" stroke="#C77B9B" stroke-opacity=".20"/>
+  <circle cx="1010" cy="115" r="198" fill="none" stroke="#E5B5C7" stroke-opacity=".12" stroke-dasharray="2 10">
+    <animateTransform attributeName="transform" type="rotate" from="0 1010 115" to="360 1010 115" dur="70s" repeatCount="indefinite"/>
+  </circle>
+  <ellipse cx="1010" cy="115" rx="245" ry="78" fill="none" stroke="#C77B9B" stroke-opacity=".25" transform="rotate(-28 1010 115)"/>
+  <circle cx="1160" cy="42" r="4" fill="#E5B5C7">
+    <animate attributeName="opacity" values=".25;1;.25" dur="3.5s" repeatCount="indefinite"/>
+  </circle>
+  <path d="M0 350 C210 300 340 405 560 340 S920 270 1200 340" fill="none" stroke="#701A3D" stroke-opacity=".42" stroke-width="1.2"/>
+  <path d="M0 365 C210 315 340 420 560 355 S920 285 1200 355" fill="none" stroke="#C77B9B" stroke-opacity=".15" stroke-width="1"/>
+
+  <g mask="url(#jp-fade)">
+    <text x="82" y="92" fill="#C77B9B" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="5">ENGINEERING IDEAS INTO IMPACT</text>
+    <text x="78" y="196" fill="#F8F0F3" font-family="Georgia, 'Times New Roman', serif" font-size="72" letter-spacing="-2">Jidnyasa Patil</text>
+    <text x="84" y="245" fill="#E5B5C7" font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="1.6">AI/ML DEVELOPER  ·  FULL-STACK BUILDER</text>
+    <text x="84" y="286" fill="#F8F0F3" fill-opacity=".72" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing=".4">Computer Engineering  /  Generative AI  /  Human-centred technology</text>
+  </g>
+  <path d="M84 318 C250 318 400 318 550 318" fill="none" stroke="#701A3D" stroke-width="3" stroke-linecap="round"/>
+  <path d="M84 318 C250 318 400 318 550 318" fill="none" stroke="url(#jp-glow)" stroke-width="3.5" stroke-linecap="round" filter="url(#jp-soft-glow)">
+    <animate attributeName="stroke-dasharray" values="0 500;260 240;0 500" dur="6s" repeatCount="indefinite"/>
+  </path>
+  <path d="M84 390 H1116" stroke="#E5B5C7" stroke-opacity=".15"/>
+  <text x="84" y="414" fill="#E5B5C7" fill-opacity=".65" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="3">PUNE, INDIA</text>
+  <text x="1116" y="414" text-anchor="end" fill="#E5B5C7" fill-opacity=".65" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="3">BUILD · LEARN · ITERATE</text>
+</svg>
