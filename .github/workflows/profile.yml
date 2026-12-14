@@ -1,0 +1,22 @@
+name: Refresh profile
+on:
+  workflow_dispatch:
+  schedule: [{cron: "17 2 * * *"}]
+  push: {branches: [main]}
+permissions: {contents: write}
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/build.py
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+      - uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: assets/snake.svg?color_snake=#F8F0F3&color_dots=#2a101c,#451126,#701A3D,#C77B9B,#E5B5C7
+      - run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add assets
+          git diff --cached --quiet || (git commit -m "chore: refresh profile art" && git pull --rebase && git push)
