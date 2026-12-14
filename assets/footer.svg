@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 110" role="img" aria-label="Make it work. Make it explain itself."><style>.w{stroke-dasharray:90 910;animation:g 7s linear infinite}@keyframes g{to{stroke-dashoffset:-1000}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="900" height="110" rx="14" fill="#10070C"/><path d="M0 78C180 30 300 108 470 70S760 40 900 66" fill="none" stroke="#701A3D" stroke-width="2"/><path class="w" pathLength="1000" d="M0 78C180 30 300 108 470 70S760 40 900 66" fill="none" stroke="#E5B5C7" stroke-width="3"/>
+<text x="450" y="38" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="22" fill="#F8F0F3">Make it work. Then make it explain itself.</text></svg>
