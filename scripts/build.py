@@ -11,16 +11,19 @@ def uri(b):
     t='image/png' if b[:4]==b'\x89PNG' else 'image/jpeg' if b[:2]==b'\xff\xd8' else 'image/gif' if b[:3]==b'GIF' else 'image/svg+xml' if b'<svg' in b[:300] else None
     return t and f'data:{t};base64,'+base64.b64encode(b).decode()
 def shot(n,u):
-    p=f'assets/shots/{n}.png'
-    return uri(open(p,'rb').read()) if os.path.exists(p) else uri(get(u)) if u else None
-icon=lambda i:uri(get(f'https://skillicons.dev/icons?i={i}&theme=dark'))
+    for p in(f'assets/shots/{n}.png',f'assets/shots/{n}.jpg'):
+        if os.path.exists(p): return uri(open(p,'rb').read())
+    return uri(get(u)) if u else None
+def icon(i):
+    p=f'assets/icons/{i}.svg'
+    return uri(open(p,'rb').read() if os.path.exists(p) else get(f'https://skillicons.dev/icons?i={i}&theme=dark'))
 SER="Georgia,'Times New Roman',serif"; SAN="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
-def T(x,y,s,size=22,fill='#F8F0F3',f=SAN,extra=''): return f'<text x="{x}" y="{y}" font-family="{f}" font-size="{size}" fill="{fill}" {extra}>{escape(s)}</text>'
-def para(x,y,s,w=56,size=22,fill='#E5B5C7'): return ''.join(T(x,y+i*int(size*1.45),l,size,fill) for i,l in enumerate(textwrap.wrap(s,w)))
+def T(x,y,s,size=22,fill='#F8F0F3',f=SAN,extra=''): return f'<text x="{x}" y="{y}" font-family="{f}" font-size="{size*.72:.1f}" fill="{fill}" {extra}>{escape(s)}</text>'
+def para(x,y,s,w=56,size=22,fill='#E5B5C7'): return ''.join(T(x,y+i*int(size*1.1),l,size,fill) for i,l in enumerate(textwrap.wrap(s,int(w*1.3))))
 CSS='''.a{animation:a 11s ease-in-out infinite alternate}.b{animation:a 15s ease-in-out -6s infinite alternate-reverse}@keyframes a{from{transform:translate(-60px,-20px)}to{transform:translate(90px,35px)}}
 .c{stroke-dasharray:140 860;animation:c 6s linear infinite}@keyframes c{to{stroke-dashoffset:-1000}}.f{stroke-dasharray:5 11;animation:f 1.2s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}
 .u{animation:u 7s linear infinite}@keyframes u{0%{transform:translateY(20px);opacity:0}30%{opacity:1}100%{transform:translateY(-90px);opacity:0}}.p{animation:p 2.8s ease-in-out infinite}@keyframes p{50%{opacity:.35}}
-.m{animation:m 30s linear infinite}@keyframes m{to{transform:translateX(-1440px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}'''
+.m{animation:m 30s linear infinite}@keyframes m{to{transform:translateX(-1000px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}'''
 def svg(name,w,h,label,body,frame=True):
     stars=''.join(f'<circle class="u" style="animation-delay:-{i*.9:.1f}s" cx="{(i*137+40)%w}" cy="{h-(i*53)%max(h-40,1)}" r="1.8" fill="#E5B5C7"/>' for i in range(8))
     edge=f'<rect x="10" y="8" width="{w-20}" height="{h-16}" rx="20" fill="#190B12" fill-opacity=".72" stroke="#701A3D"/><rect class="c" pathLength="1000" x="10" y="8" width="{w-20}" height="{h-16}" rx="20" fill="none" stroke="#E5B5C7" stroke-width="2.5"/>' if frame else ''
@@ -28,14 +31,26 @@ def svg(name,w,h,label,body,frame=True):
     X.parseString(s); open(f'assets/{name}.svg','w').write(s)
 
 # hero
-av=uri(get('https://avatars.githubusercontent.com/u/183466159?v=4'))
-face=f'<clipPath id="v"><circle cx="360" cy="170" r="104"/></clipPath><image href="{av}" x="256" y="66" width="208" height="208" clip-path="url(#v)"/>' if av else T(360,196,'JP',76,f=SER,extra='text-anchor="middle"')
-orbit=''.join(f'<g><ellipse cx="360" cy="170" rx="{rx}" ry="{ry}" fill="none" stroke="#C77B9B" stroke-opacity=".45"/><circle r="5" fill="#F8F0F3"><animateMotion dur="{d}s" repeatCount="indefinite" path="M{360-rx} 170a{rx} {ry} 0 1 0 {2*rx} 0a{rx} {ry} 0 1 0 {-2*rx} 0"/></circle></g>' for rx,ry,d in((215,70,8),(150,135,13)))
+DEV="""<circle cx="560" cy="150" r="118" fill="#451126" opacity=".75"/>
+<g fill="none" stroke="#C77B9B" stroke-opacity=".5"><ellipse cx="560" cy="150" rx="148" ry="54" transform="rotate(-18 560 150)"/><circle cx="560" cy="150" r="132" stroke-dasharray="2 9"/></g>
+<path d="M508 118C500 40 624 38 614 120C614 170 640 196 628 226C600 232 590 196 594 160L520 170Z" fill="#1d0a12"/>
+<path d="M478 262C480 205 515 188 542 184H578C608 190 642 208 644 262Z" fill="#701A3D"/>
+<path d="M546 160h28v30q-14 16-28 0Z" fill="#c98f77"/><ellipse cx="560" cy="124" rx="39" ry="47" fill="#e3ab90"/>
+<path d="M519 124C512 66 608 62 601 122C585 112 574 96 572 84C560 104 540 113 519 124Z" fill="#1d0a12"/>
+<g fill="none" stroke="#2a101c" stroke-width="2.5"><rect x="531" y="118" width="24" height="17" rx="7"/><rect x="565" y="118" width="24" height="17" rx="7"/><path d="M555 124h10"/></g>
+<g fill="#2a101c"><circle class="p" cx="543" cy="126" r="2.8"/><circle class="p" cx="577" cy="126" r="2.8"/></g>
+<path d="M549 150q11 8 22 0" fill="none" stroke="#8c3f4f" stroke-width="3" stroke-linecap="round"/>
+<g fill="#E5B5C7"><circle cx="521" cy="145" r="4"/><circle cx="599" cy="145" r="4"/></g>
+<path d="M498 194h124l-10 68H508Z" fill="#2a101c" stroke="#E5B5C7" stroke-width="1.5"/>
+<text class="p" x="560" y="236" text-anchor="middle" font-family="monospace" font-size="22" fill="#E5B5C7">&lt;/&gt;</text>
+<path d="M440 263H680" stroke="#C77B9B" stroke-width="4" stroke-linecap="round"/>
+<path d="M650 236h22v18q-11 10-22 0ZM672 240q12 4 0 12" fill="#C77B9B"/><path class="f" d="M657 230q-7-9 0-18M667 230q-7-9 0-18" fill="none" stroke="#E5B5C7"/>
+<g transform="translate(408 62)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0" dur="5s" repeatCount="indefinite"/><rect width="86" height="58" rx="9" fill="#10070C" stroke="#C77B9B"/><path class="f" d="M12 18h44M22 31h50M22 44h30" stroke="#E5B5C7" stroke-width="3"/></g></g>
+<g transform="translate(624 40)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 9;0 0" dur="6s" repeatCount="indefinite"/><rect width="70" height="54" rx="9" fill="#10070C" stroke="#C77B9B"/><path class="f" d="M16 38L32 18L46 32L56 14" fill="none" stroke="#E5B5C7" stroke-width="2"/><g fill="#F8F0F3"><circle cx="16" cy="38" r="3.5"/><circle cx="32" cy="18" r="3.5"/><circle cx="46" cy="32" r="3.5"/><circle cx="56" cy="14" r="3.5"/></g></g></g>"""
 sheen='<linearGradient id="s" gradientUnits="userSpaceOnUse" x1="0" x2="360" spreadMethod="reflect"><stop stop-color="#F8F0F3"/><stop offset=".5" stop-color="#C77B9B"/><stop offset="1" stop-color="#F8F0F3"/><animateTransform attributeName="gradientTransform" type="translate" from="0" to="720" dur="6s" repeatCount="indefinite"/></linearGradient>'
-svg('hero',720,590,'Jidnyasa Patil, AI/ML and full-stack developer. I build AI that shows its work.',sheen+orbit+'<circle cx="360" cy="170" r="108" fill="#451126" stroke="#E5B5C7" stroke-width="2"/>'+face
- +T(360,400,'Jidnyasa Patil',82,'url(#s)',SER,'text-anchor="middle"')+T(360,452,'I build AI that shows its work.',32,'#E5B5C7',SER,'text-anchor="middle" font-style="italic"')
- +T(360,498,'AI/ML developer, full-stack engineer, creative technologist',22,extra='text-anchor="middle"')
- +para(78,536,'Deep learning, retrieval and LLM features, shipped as products people can question.',62,20),False)
+svg('hero',720,300,'Jidnyasa Patil, AI/ML and full-stack developer. I build AI that shows its work.',sheen+DEV
+ +T(40,108,'Jidnyasa',80,'url(#s)',SER)+T(40,168,'Patil',80,'url(#s)',SER)+T(42,207,'I build AI that shows its work.',27,'#E5B5C7',SER,'font-style="italic"')
+ +T(42,240,'AI/ML developer, full-stack engineer, creative technologist',17)+para(42,264,'Deep learning, retrieval and LLM features, shipped as products people can question.',40,16),False)
 
 words='Python  TypeScript  React  FastAPI  TensorFlow  OpenCV  Qdrant  Neo4j  Gemini  Groq  Node.js  MongoDB  AWS'
 def head(n,title,sub): svg(n,720,130,title+'. '+sub,T(34,70,title,46,f=SER)+T(36,106,sub,20,'#C77B9B')+'<path class="f" d="M36 122H684" stroke="#C77B9B"/>',False)
@@ -48,13 +63,17 @@ def flow(steps):
         if i<3: o+=f'<path class="f" d="M{x+134} 140h36" stroke="#E5B5C7" stroke-width="3"/>'
         o+=f'<rect class="p" style="animation-delay:{i*.5}s" x="{x}" y="98" width="134" height="84" rx="14" fill="#451126" stroke="#C77B9B"/>'+''.join(T(x+67,135+j*24,w,19,extra='text-anchor="middle"') for j,w in enumerate(s.split('|')))
     return o
+def wide(n,title,tag,desc,tech,img):
+    svg(n,720,290,f'{title}. {tag} {desc} Built with {tech}.',f'<clipPath id="k"><rect x="26" y="40" width="380" height="200" rx="10"/></clipPath><image href="{img}" x="26" y="40" width="380" height="200" preserveAspectRatio="xMidYMid slice" clip-path="url(#k)"/>'+T(424,62,title,32,f=SER)+T(424,86,tag,18,'#C77B9B',SER,'font-style="italic"')+para(424,116,desc,30,17)+para(424,240,tech,32,15,'#F8F0F3'))
+def half(n,title,tag,desc,tech,img):
+    svg(n,360,400,f'{title}. {tag} {desc} Built with {tech}.',f'<clipPath id="k"><rect x="24" y="24" width="312" height="175" rx="10"/></clipPath><image href="{img}" x="24" y="24" width="312" height="175" preserveAspectRatio="xMidYMid meet" clip-path="url(#k)"/>'+T(26,234,title,32,f=SER)+T(26,258,tag,16,'#C77B9B',SER,'font-style="italic"')+para(26,288,desc,32,17)+para(26,366,tech,34,15,'#F8F0F3'))
 def card(n,title,tag,desc,tech,steps,img):
     top=f'<clipPath id="k"><rect x="28" y="26" width="664" height="320" rx="14"/></clipPath><rect x="28" y="26" width="664" height="320" rx="14" fill="#10070C"/>'
     top+=f'<image href="{img}" x="28" y="26" width="664" height="320" preserveAspectRatio="xMidYMid meet" clip-path="url(#k)"/>' if img else '<g transform="translate(0 46)">'+flow(steps)+'</g>'
     svg(n,720,640,f'{title}. {tag} {desc} Built with {tech}.',top+T(36,402,title,44,f=SER)+T(36,440,tag,23,'#C77B9B',SER,'font-style="italic"')+para(36,482,desc,60,21)+para(36,590,tech,62,20,'#F8F0F3'))
-card('osteo','OsteoAI','Screening signals from a routine hand X-ray.','Joins X-ray features with patient metadata and uses Grad-CAM to show where the model looked. Assistive research, not diagnosis.','Python, TensorFlow, EfficientNetV2S, OpenCV, React',['Hand|X-ray','Image +|metadata','Risk|estimate','Grad-CAM|view'],shot('osteo','https://d112y698adiu2z.cloudfront.net/photos/production/software_thumbnail_photos/004/666/167/datas/medium.jpg'))
-card('pharma','PharmaGuard','From genetic variants to readable medication risk.','Parses VCF files, maps genes to phenotypes, classifies drug risk and writes clinical explanations with an LLM.','React, Node.js, Groq, LLMs, VCF',['VCF|file','Gene and|phenotype','Drug|risk','LLM|explanation'],shot('pharma','https://github.com/user-attachments/assets/18f956b1-4f58-4420-a2fb-1a8ee507c9bd'))
-card('sakti','IP-SAKTI Sahayak','Answers with sources, or no answer.','Multilingual IP and regulatory guidance: hybrid retrieval, knowledge graph, citation checks, confidence scoring and expert escalation.','Python, FastAPI, React, Qdrant, Neo4j, MongoDB, Gemini',['Question','BM25 +|vectors','Citation|check','Answer or|escalate'],shot('ip-sakti',None))
+half('osteo','OsteoAI','Screening signals from a routine hand X-ray.','Joins X-ray features with patient metadata and uses Grad-CAM to show where the model looked. Assistive research, not diagnosis.','Python, TensorFlow, EfficientNetV2S, OpenCV, React',shot('osteo','https://d112y698adiu2z.cloudfront.net/photos/production/software_thumbnail_photos/004/666/167/datas/medium.jpg'))
+half('pharma','PharmaGuard','From genetic variants to readable medication risk.','Parses VCF files, maps genes to phenotypes, classifies drug risk and writes clinical explanations with an LLM.','React, Node.js, Groq, LLMs, VCF',shot('pharma','https://github.com/user-attachments/assets/18f956b1-4f58-4420-a2fb-1a8ee507c9bd'))
+wide('sakti','IP-SAKTI Sahayak','Answers with sources, or no answer.','Multilingual IP and regulatory guidance: hybrid retrieval, knowledge graph, citation checks, confidence scoring and expert escalation.','Python, FastAPI, React, Qdrant, Neo4j, MongoDB, Gemini',shot('ip-sakti',None))
 
 def btn(n,label,w,ic=None):
     i=f'<image href="{ic}" x="{w/2-22}" y="14" width="44" height="44"/>' if ic else T(w/2,44,label,22,extra='text-anchor="middle" font-weight="600"')
@@ -69,9 +88,9 @@ mini('threat','Threat Detection','Anomaly classification and monitoring for netw
 count='665'
 r=get('https://api.github.com/search/issues?q=author:Jidnyasa-P+is:pr+is:merged+-user:Jidnyasa-P&per_page=1')
 if r: count=str(json.loads(r)['total_count'])
-svg('oss',720,330,f'Open source: {count} merged pull requests in other people\'s repositories. SSoC 25 and ECSoC 26.',
- T(360,74,'Open source',46,f=SER,extra='text-anchor="middle"')+T(360,212,count,140,'#F8F0F3',SER,'text-anchor="middle"')+T(360,256,'merged pull requests in other people’s repositories',23,'#E5B5C7',extra='text-anchor="middle"')+T(360,298,'SSoC ’25 and ECSoC ’26 participant',20,'#C77B9B',extra='text-anchor="middle"'))
-def pr(n,big,unit,name,desc): svg(n,720,230,f'{name}: {big} {unit}. {desc}',T(36,108,big,70 if len(big)<4 else 48,'#E5B5C7',SER)+T(38,142,unit,18,'#C77B9B')+'<path d="M196 40V190" stroke="#701A3D"/>'+T(220,66,name,28,f=SER)+para(220,104,desc,44,20)+T(220,200,'Open the pull requests',17,'#C77B9B',extra='text-decoration="underline"'))
+svg('oss',720,250,f'Open source: {count} merged pull requests in other people\'s repositories. SSoC 25 and ECSoC 26.',
+ T(360,56,'Open source',44,f=SER,extra='text-anchor="middle"')+T(360,154,count,124,'#F8F0F3',SER,'text-anchor="middle"')+T(360,190,'merged pull requests in other people’s repositories',21,'#E5B5C7',extra='text-anchor="middle"')+T(360,220,'SSoC ’25 and ECSoC ’26 participant',18,'#C77B9B',extra='text-anchor="middle"'))
+def pr(n,big,unit,name,desc): svg(n,720,150,f'{name}: {big} {unit}. {desc}',T(40,82,big,64 if len(big)<4 else 46,'#E5B5C7',SER)+T(42,108,unit,17,'#C77B9B')+'<path d="M166 30V120" stroke="#701A3D"/>'+T(192,50,name,27,f=SER)+para(192,78,desc,50,18)+T(192,128,'Open the pull requests',15,'#C77B9B',extra='text-decoration="underline"'))
 pr('yuva','15','merged PRs','YuvaHub','Made scheduled jobs safer: atomic reminders, idempotent digests, no overlapping runs, bounded delivery.')
 pr('atelier','#1658','merged','Contribution Atelier','Enforced unique usernames in GitHub authentication, closing an identity collision.')
 pr('travel','#333','merged','TravellersMeet','Built a secure account-deletion workflow that gives users control of their data.')
@@ -82,10 +101,10 @@ svg('wins',720,230,'9 hackathon wins: 3 national-level, 1 international',T(360,5
 rows=[('Languages','Python, TypeScript, JavaScript, C, C++, Java, SQL','py,ts,js,c,cpp,java'),('Product','HTML, CSS, React, Node.js, FastAPI','html,css,react,nodejs,fastapi'),('AI and data','TensorFlow, scikit-learn, OpenCV, NumPy, Pandas, Jupyter','tensorflow,sklearn,opencv'),('Cloud and tools','AWS, Firebase, MongoDB, Supabase, Git, GitHub','aws,firebase,mongodb,supabase,git,github')]
 body=T(34,64,'Toolkit',40,f=SER)
 for i,(k,v,ids) in enumerate(rows):
-    y=96+i*130; im=icon(ids); n=len(ids.split(','))
-    body+=T(36,y+10,k,21,'#C77B9B')+(f'<image href="{im}" x="36" y="{y+22}" width="{n*56}" height="48"/>' if im else '')+para(36,y+(100 if im else 46),v,62,19)
-body+=f'<g class="m">{T(34,646,words,24,"#C77B9B",SER,"textLength=\'1400\'")}{T(1474,646,words,24,"#C77B9B",SER,"textLength=\'1400\'")}</g>'
-svg('toolkit',720,670,'Toolkit: '+'; '.join(k+': '+v for k,v,_ in rows)+'. Retrieval and LLMs: Qdrant, Neo4j, Gemini, Groq, Tavily.',body)
+    y=92+i*112; im=icon(ids); n=len(ids.split(','))
+    body+=T(36,y+10,k,21,'#C77B9B')+(f'<image href="{im}" x="36" y="{y+22}" width="{n*44}" height="38"/>' if im else '')+para(36,y+(82 if im else 40),v,62,19)
+body+=f'<g class="m">{T(34,556,words,24,"#C77B9B",SER,"textLength=\'960\'")}{T(1034,556,words,24,"#C77B9B",SER,"textLength=\'960\'")}</g>'
+svg('toolkit',720,580,'Toolkit: '+'; '.join(k+': '+v for k,v,_ in rows)+'. Retrieval and LLMs: Qdrant, Neo4j, Gemini, Groq, Tavily.',body)
 head('h-graph','Commit trail','My real contribution graph, eaten daily')
 svg('footer',720,150,'Make it work. Then make it explain itself.',T(360,66,'Make it work. Then make it explain itself.',27,f=SER,extra='text-anchor="middle" font-style="italic"')+'<path class="c" pathLength="1000" d="M30 110C180 60 300 150 440 105S620 80 690 100" fill="none" stroke="#E5B5C7" stroke-width="3"/>',False)
 if not os.path.exists('assets/snake.svg'): svg('snake',720,150,'Contribution snake, waiting for first workflow run',T(360,82,'The snake wakes up after the first workflow run.',22,'#E5B5C7',extra='text-anchor="middle"'))
@@ -100,13 +119,19 @@ def bar(key,items):
     for j,(label,u,ic) in enumerate(items):
         btn(f'b-{key}-{j}',label,720//n,icon(ic) if ic else None); out+=A(u,f'b-{key}-{j}',{2:'50%',3:'33.3%',4:'25%',6:'16.6%'}[n])
     return out
-social=bar('s',[('GitHub',ME[:-1],'github'),('LinkedIn','https://www.linkedin.com/in/jidnyasa-patil-02a668344','linkedin'),('Email','mailto:jidnyasapatil019@gmail.com','gmail'),('X','https://x.com/Jidnyasa_19','twitter'),('Insta','https://www.instagram.com/jidnyasapatil_19','instagram'),('CV site','https://jidnyasapatil.cv',None)])
+def bar6(groups):
+    out=''
+    for key,items in groups:
+        for j,(label,u) in enumerate(items):
+            btn(f'b-{key}-{j}',label,120); out+=A(u,f'b-{key}-{j}','16.6%')
+    return out
+social=bar('s',[('GitHub',ME[:-1],'github'),('LinkedIn','https://www.linkedin.com/in/jidnyasa-patil-02a668344','linkedin'),('Email','mailto:jidnyasapatil019@gmail.com','gmail'),('X','https://x.com/Jidnyasa_19','x'),('Insta','https://www.instagram.com/jidnyasapatil_19','instagram'),('CV site','https://jidnyasapatil.cv',None)])
 o='https://osteoporosis-risk-detection.vercel.app/';p='https://pharmaguard-eslt.onrender.com/';s='https://ip-sepia-seven.vercel.app/'
 prs=lambda r:f'{G}{r}/pulls?q=is%3Apr+is%3Amerged+author%3AJidnyasa-P'
 parts=[img('hero'),social,img('h-work'),
- A(o,'osteo'),bar('o',[('Live demo',o,None),('Code',G+'Sajiree-2005/Osteoporosis-Risk-Detection',None),('Devpost','https://devpost.com/software/osteoai-ai-based-osteoporosis-risk-detection-gim7a9',None),('Video','https://www.youtube.com/watch?v=_xJu6exkNaU',None)]),
- A(p,'pharma'),bar('p',[('Live app',p,None),('Code',ME+'PharmaGuard',None),('Video','https://drive.google.com/file/d/1yd68zQ9uq_ff5MN0Ms0NY_7-TOGm6Okj/view',None)]),
  A(s,'sakti'),bar('i',[('Live app',s,None),('Team code',G+'IP-SAKTI/IP-SAKTI',None),('Graph build',ME+'IP-Sakti-Sahayak',None)]),
+ A(o,'osteo','50%')+A(p,'pharma','50%'),
+ bar6([('o',[('Live demo',o),('Code',G+'Sajiree-2005/Osteoporosis-Risk-Detection'),('Video','https://www.youtube.com/watch?v=_xJu6exkNaU')]),('p',[('Live app',p),('Code',ME+'PharmaGuard'),('Video','https://drive.google.com/file/d/1yd68zQ9uq_ff5MN0Ms0NY_7-TOGm6Okj/view')])]),
  A(ME+'PharmaSignal','pharmasignal','50%')+A(ME+'GlucoTwin','glucotwin','50%'),A(ME+'Voice-Enabled-RAG-Model','voicerag','50%')+A(ME+'AI-Powered-Cybersecurity-Threat-Detection','threat','50%'),
  A(G+'search?q=author%3AJidnyasa-P+is%3Apr+is%3Amerged+-user%3AJidnyasa-P&type=pullrequests','oss'),
  A(prs('uditt490-pixel/YuvaHub'),'yuva'),A(G+'nandinigoyaldev/Open-Source-Contribution-Atelier/pull/1658','atelier'),A(G+'TravellersMeet/travellers/pull/333','travel'),
