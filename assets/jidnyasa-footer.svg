@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="142" viewBox="0 0 1100 142" role="img" aria-labelledby="jp-foot-title jp-foot-desc">
+  <title id="jp-foot-title">Thanks for visiting</title>
+  <desc id="jp-foot-desc">A minimal burgundy line with a softly pulsing marker.</desc>
+  <defs>
+    <linearGradient id="jp-foot-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#451126"/>
+      <stop offset=".5" stop-color="#C77B9B"/>
+      <stop offset="1" stop-color="#451126"/>
+    </linearGradient>
+  </defs>
+  <path d="M40 30H1060" stroke="#701A3D" stroke-opacity=".5"/>
+  <path d="M40 30H1060" stroke="url(#jp-foot-grad)" stroke-width="2" stroke-dasharray="110 910">
+    <animate attributeName="stroke-dashoffset" values="0;-1020" dur="11s" repeatCount="indefinite"/>
+  </path>
+  <circle cx="550" cy="30" r="7" fill="#451126" stroke="#E5B5C7" stroke-width="1.5">
+    <animate attributeName="r" values="6;8.5;6" dur="3.8s" repeatCount="indefinite"/>
+  </circle>
+  <text x="550" y="83" text-anchor="middle" fill="#F8F0F3" font-family="Georgia, 'Times New Roman', serif" font-size="24">Thanks for exploring my work.</text>
+  <text x="550" y="111" text-anchor="middle" fill="#C77B9B" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="3">CURIOUS BY DEFAULT · BUILDING WITH INTENT</text>
+</svg>

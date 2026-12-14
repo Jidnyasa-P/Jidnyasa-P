@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="380" viewBox="0 0 1100 380" role="img" aria-labelledby="jp-title jp-desc">
+  <title id="jp-title">Jidnyasa Patil — Applied AI and full-stack builder</title>
+  <desc id="jp-desc">A cinematic burgundy panel with a fine technical grid, animated pathwork and a luminous underline.</desc>
+  <defs>
+    <linearGradient id="jp-hero-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10070C"/>
+      <stop offset=".55" stop-color="#190B12"/>
+      <stop offset="1" stop-color="#451126"/>
+    </linearGradient>
+    <linearGradient id="jp-hero-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#701A3D" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#C77B9B"/>
+      <stop offset="1" stop-color="#E5B5C7" stop-opacity="0"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0;-1 0" dur="9s" repeatCount="indefinite"/>
+    </linearGradient>
+    <radialGradient id="jp-hero-halo">
+      <stop offset="0" stop-color="#C77B9B" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#C77B9B" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="jp-hero-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#E5B5C7" stroke-opacity=".075" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1.1" fill="#E5B5C7" fill-opacity=".18"/>
+    </pattern>
+    <filter id="jp-hero-blur" x="-40%" y="-180%" width="180%" height="460%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <mask id="jp-hero-fade">
+      <linearGradient id="jp-hero-mask" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="white"/>
+        <stop offset=".82" stop-color="white"/>
+        <stop offset="1" stop-color="#888"/>
+      </linearGradient>
+      <rect width="1100" height="380" fill="url(#jp-hero-mask)"/>
+    </mask>
+  </defs>
+  <rect width="1100" height="380" rx="18" fill="url(#jp-hero-bg)"/>
+  <rect width="1100" height="380" rx="18" fill="url(#jp-hero-grid)"/>
+  <circle cx="880" cy="100" r="255" fill="url(#jp-hero-halo)"/>
+  <g fill="none" stroke="#E5B5C7" stroke-opacity=".20">
+    <circle cx="880" cy="100" r="112"/>
+    <circle cx="880" cy="100" r="160" stroke-dasharray="2 9">
+      <animateTransform attributeName="transform" type="rotate" from="0 880 100" to="360 880 100" dur="80s" repeatCount="indefinite"/>
+    </circle>
+    <ellipse cx="880" cy="100" rx="218" ry="66" transform="rotate(-24 880 100)"/>
+  </g>
+  <path d="M0 300 C170 255 285 345 430 300 S735 245 1100 300" fill="none" stroke="#701A3D" stroke-opacity=".38"/>
+  <path d="M0 320 C170 275 285 365 430 320 S735 265 1100 320" fill="none" stroke="#C77B9B" stroke-opacity=".15"/>
+  <g mask="url(#jp-hero-fade)">
+    <text x="64" y="78" fill="#C77B9B" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="4">BUILDING AT THE INTERSECTION OF</text>
+    <text x="58" y="177" fill="#F8F0F3" font-family="Georgia, 'Times New Roman', serif" font-size="76" letter-spacing="-2">Jidnyasa Patil</text>
+    <text x="66" y="225" fill="#E5B5C7" font-family="Arial, Helvetica, sans-serif" font-size="19" letter-spacing="1.8">APPLIED AI  /  FULL-STACK SYSTEMS</text>
+    <text x="66" y="268" fill="#F8F0F3" fill-opacity=".76" font-family="Arial, Helvetica, sans-serif" font-size="15">From models and evidence to products people can use.</text>
+  </g>
+  <path d="M66 300 H545" stroke="#701A3D" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M66 300 H545" stroke="url(#jp-hero-line)" stroke-width="3.5" stroke-linecap="round" filter="url(#jp-hero-blur)"/>
+  <path d="M66 300 H545" stroke="url(#jp-hero-line)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="120 520">
+    <animate attributeName="stroke-dashoffset" values="0;-640" dur="6.5s" repeatCount="indefinite"/>
+  </path>
+  <circle cx="1030" cy="42" r="3.5" fill="#E5B5C7">
+    <animate attributeName="opacity" values=".25;1;.25" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <text x="66" y="352" fill="#E5B5C7" fill-opacity=".62" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="3">HEALTHCARE AI  ·  RAG  ·  PRODUCT ENGINEERING</text>
+  <text x="1035" y="352" text-anchor="end" fill="#E5B5C7" fill-opacity=".62" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="3">PUNE / INDIA</text>
+</svg>
