@@ -1,9 +1,8 @@
-<table width="100%"><tr>
-<td width="76%"><img src="assets/hero.svg" alt="Jidnyasa Patil, AI/ML and full-stack developer. I build AI that shows its work." width="100%"></td>
-<td width="24%" align="center" valign="middle"><img src="https://avatars.githubusercontent.com/u/183466159?v=4" alt="Jidnyasa Patil" width="100%"></td>
-</tr></table>
 
-<p align="center"><a href="https://github.com/Jidnyasa-P"><img src="https://skillicons.dev/icons?i=github&theme=dark" alt="GitHub" height="36"></a>&nbsp; <a href="https://www.linkedin.com/in/jidnyasa-patil-02a668344"><img src="https://skillicons.dev/icons?i=linkedin&theme=dark" alt="LinkedIn" height="36"></a>&nbsp; <a href="mailto:jidnyasapatil019@gmail.com"><img src="https://skillicons.dev/icons?i=gmail&theme=dark" alt="Email" height="36"></a>&nbsp; <a href="https://x.com/Jidnyasa_19"><img src="https://skillicons.dev/icons?i=twitter&theme=dark" alt="X" height="36"></a>&nbsp; <a href="https://www.instagram.com/jidnyasapatil_19"><img src="https://skillicons.dev/icons?i=instagram&theme=dark" alt="Instagram" height="36"></a><br><a href="https://jidnyasapatil.cv"><b>jidnyasapatil.cv</b></a></p>
+<img src="assets/hero.svg" alt="Jidnyasa Patil, AI/ML and full-stack developer. I build AI that shows its work." width="100%">
+
+
+<p align="center"><a href="https://github.com/Jidnyasa-P"><img src="https://skillicons.dev/icons?i=github&theme=dark" alt="GitHub" height="36"></a>&nbsp; <a href="https://www.linkedin.com/in/jidnyasa-patil-02a668344"><img src="https://skillicons.dev/icons?i=linkedin&theme=dark" alt="LinkedIn" height="36"></a>&nbsp; <a href="mailto:jidnyasapatil019@gmail.com"><img src="https://skillicons.dev/icons?i=gmail&theme=dark" alt="Email" height="36"></a>&nbsp; <a href="https://x.com/Jidnyasa_19"><img src="https://skillicons.dev/icons?i=twitter&theme=dark" alt="X" height="36"></a>&nbsp; <a href="https://www.instagram.com/jidnyasapatil_19"><img src="https://skillicons.dev/icons?i=instagram&theme=dark" alt="Instagram" height="36"></a><br></p>
 
 I turn models into products people can question. My work spans **deep learning on medical images, retrieval pipelines and LLM features**, plus the APIs and React interfaces around them. I care most about healthcare and evidence-heavy problems, where a useful system shows why it answered, how sure it is, and when to stop.
 
