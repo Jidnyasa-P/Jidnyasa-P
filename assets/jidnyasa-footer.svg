@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="150" viewBox="0 0 1200 150" role="img" aria-labelledby="f-title f-desc">
-<title id="f-title">Thanks for visiting</title><desc id="f-desc">Minimal burgundy footer with a subtle illuminated line and a quiet closing message.</desc>
-<rect width="1200" height="150" rx="16" fill="#190B12"/><defs><linearGradient id="jf-line" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#451126"/><stop offset=".5" stop-color="#C77B9B"/><stop offset="1" stop-color="#451126"/></linearGradient><filter id="jf-soft" x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="3"/></filter></defs>
-<path d="M55 35H1145" stroke="#701A3D" stroke-opacity=".55"/><path d="M55 35H1145" stroke="url(#jf-line)" stroke-width="2" stroke-dasharray="80 1010"><animate attributeName="stroke-dashoffset" values="0;-1090" dur="11s" repeatCount="indefinite"/></path><path d="M55 35H1145" stroke="#C77B9B" stroke-width="5" opacity=".2" filter="url(#jf-soft)"/>
-<circle cx="600" cy="35" r="7" fill="#451126" stroke="#E5B5C7" stroke-width="1.5"><animate attributeName="r" values="6;8;6" dur="3.4s" repeatCount="indefinite"/></circle>
-<text x="600" y="88" text-anchor="middle" fill="#F8F0F3" font-family="Georgia,'Times New Roman',serif" font-size="25">Thanks for stopping by.</text><text x="600" y="118" text-anchor="middle" fill="#C77B9B" font-family="Arial,Helvetica,sans-serif" font-size="10" letter-spacing="3">LET'S BUILD SOMETHING MEANINGFUL</text>
-</svg>
