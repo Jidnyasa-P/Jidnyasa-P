@@ -1,24 +1,37 @@
-# Preview and publish your GitHub profile README
+# Preview and publish the refreshed profile
 
-1. Create a **public** GitHub repository whose name is exactly your GitHub username: `Jidnyasa-P`.
-2. Download and extract this ZIP.
-3. Open the extracted `Jidnyasa-Patil-GitHub-Profile` folder in GitHub Desktop (`File → Add Local Repository…`).
-   - If GitHub Desktop says it is not a repository, choose **Create a repository** and select this extracted folder as the local path. Keep the repository name `Jidnyasa-P`.
-4. In GitHub Desktop, review the changed files. Commit locally when ready.
-5. Publish the repository to GitHub as **Public**. This is the step that makes the profile README visible on your GitHub profile.
-6. Open `https://github.com/Jidnyasa-P` and check the rendered profile on desktop and mobile.
+This package is an updated set of files for the profile README repository that already exists at **https://github.com/Jidnyasa-P/Jidnyasa-P**. Do not create a second profile repository.
 
-## Before publishing
+## Preview locally
 
-- Confirm the email address and public profile links are correct.
-- The resume supplied for this build did not include direct repository URLs for PharmaGuard or IP-SAKTI Sahayak, so those project panels intentionally have no guessed source-code links.
-- The contribution heatmap is a live third-party image endpoint for your GitHub username. If that service is unavailable, remove the image and retain the section heading, or replace it with another trusted live contribution calendar.
-- No GitHub statistics cards, contribution totals, language percentages, streaks, API tokens, secrets, or phone number are included.
-- GitHub README SVG embeds are static image embeds; the SVG files use lightweight SMIL animation where supported and remain legible as static images when motion is unavailable.
+1. Extract the ZIP.
+2. Open `README.md` in VS Code.
+3. Use a Markdown preview extension to inspect the layout. The local preview may not perfectly match GitHub's sanitization and table rendering.
+4. Open each SVG in a browser to inspect the hero, cards, proof strip, and footer. The SVGs include static artwork behind their subtle motion, so they remain readable when animation is disabled.
 
-## File map
+## Replace the files in GitHub Desktop
 
-- `README.md` — profile content and project presentation.
-- `assets/jidnyasa-hero.svg` — custom animated burgundy hero.
-- `assets/jidnyasa-footer.svg` — minimal animated footer.
-- `.gitignore` — basic local-file exclusions.
+1. Clone your existing `Jidnyasa-P/Jidnyasa-P` repository in GitHub Desktop if you do not already have a local copy.
+2. Copy the package's `README.md` into the local repository root, replacing the old one.
+3. Copy the package's `assets/` folder into the local repository, replacing the old assets folder so the new SVG card assets are included.
+4. Review the changes in GitHub Desktop. The package does not include your `.git` history and will not overwrite it.
+5. Commit locally, then choose **Push origin** to publish the changes.
+6. Refresh https://github.com/Jidnyasa-P to review the live profile.
+
+## What changed
+
+- Rebuilt the hero with a more distinctive editorial nameplate, neural/orbital technical artwork, and restrained SVG motion.
+- Added three custom project-card SVGs with real project descriptions and technology chips.
+- Added a verified profile-highlight strip for the CGPA and hackathon achievements.
+- Reworked the project section using HTML image cards rather than Markdown headings embedded in table cells. This avoids the flattening seen in the earlier version.
+- Improved the experience and skills layout and reduced generic filler.
+- Kept only the live GitHub contribution calendar; no generated language percentages, streaks, ranking, or GitHub stat counts are displayed.
+- No phone number, API token, or secret is included.
+
+## Project link notes
+
+- **OsteoAI:** links to the public team repository and the deployed frontend demo.
+- **PharmaGuard:** links directly to your public repository. Its deployment URL was not independently reachable during this review, so it is not presented as a verified live-demo link.
+- **IP-SAKTI Sahayak:** links to the public team repository and the deployed application.
+
+All project cards remain useful as static images if SVG animation is unsupported. GitHub does not run JavaScript or custom page CSS in README files, so the design uses GitHub-compatible Markdown, HTML tables, and SVG image embeds.

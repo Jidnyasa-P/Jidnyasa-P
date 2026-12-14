@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="172" viewBox="0 0 1120 172" role="img" aria-labelledby="p-title p-desc">
+<title id="p-title">Profile highlights</title><desc id="p-desc">Three verified highlights: 9.89 out of 10 CGPA, 9 hackathon wins, and 3 national-level hackathon wins.</desc>
+<defs><linearGradient id="jp-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#190B12"/><stop offset="1" stop-color="#2A0D1B"/></linearGradient><linearGradient id="jp-line" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#701A3D"/><stop offset=".5" stop-color="#C77B9B"/><stop offset="1" stop-color="#701A3D"/></linearGradient></defs>
+<rect x="1" y="1" width="1118" height="170" rx="16" fill="url(#jp-bg)" stroke="#702744" stroke-opacity=".75"/>
+<path d="M20 2H1100" stroke="url(#jp-line)" stroke-width="2"/>
+<g font-family="Arial,Helvetica,sans-serif">
+  <text x="42" y="39" fill="#C77B9B" font-size="10" letter-spacing="3">ACADEMIC DISTINCTION</text>
+  <text x="42" y="108" fill="#F8F0F3" font-family="Georgia,'Times New Roman',serif" font-size="49">9.89<tspan fill="#C77B9B" font-size="23">/10</tspan></text>
+  <text x="44" y="140" fill="#E5B5C7" fill-opacity=".75" font-size="12" letter-spacing="1.2">CURRENT CGPA</text>
+  <path d="M370 28V145M747 28V145" stroke="#E5B5C7" stroke-opacity=".16"/>
+  <text x="422" y="39" fill="#C77B9B" font-size="10" letter-spacing="3">BUILD. COMPETE. LEARN.</text>
+  <text x="422" y="108" fill="#F8F0F3" font-family="Georgia,'Times New Roman',serif" font-size="54">09</text>
+  <text x="424" y="140" fill="#E5B5C7" fill-opacity=".75" font-size="12" letter-spacing="1.2">HACKATHON WINS</text>
+  <text x="794" y="39" fill="#C77B9B" font-size="10" letter-spacing="3">NATIONAL-LEVEL</text>
+  <text x="794" y="108" fill="#F8F0F3" font-family="Georgia,'Times New Roman',serif" font-size="54">03</text>
+  <text x="796" y="140" fill="#E5B5C7" fill-opacity=".75" font-size="12" letter-spacing="1.2">HACKATHON WINS</text>
+</g></svg>
