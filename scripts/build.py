@@ -105,8 +105,53 @@ for i,(k,v,ids) in enumerate(rows):
     body+=T(36,y+10,k,21,'#C77B9B')+(f'<image href="{im}" x="36" y="{y+22}" width="{n*44}" height="38"/>' if im else '')+para(36,y+(82 if im else 40),v,62,19)
 body+=f'<g class="m">{T(34,556,words,24,"#C77B9B",SER,"textLength=\'960\'")}{T(1034,556,words,24,"#C77B9B",SER,"textLength=\'960\'")}</g>'
 svg('toolkit',720,580,'Toolkit: '+'; '.join(k+': '+v for k,v,_ in rows)+'. Retrieval and LLMs: Qdrant, Neo4j, Gemini, Groq, Tavily.',body)
-head('h-graph','Commit trail','My real contribution graph, eaten daily')
-svg('footer',720,150,'Make it work. Then make it explain itself.',T(360,66,'Make it work. Then make it explain itself.',27,f=SER,extra='text-anchor="middle" font-style="italic"')+'<path class="c" pathLength="1000" d="M30 110C180 60 300 150 440 105S620 80 690 100" fill="none" stroke="#E5B5C7" stroke-width="3"/>',False)
+head('h-graph','Commit trail','Public GitHub activity over the last 12 months, refreshed daily')
+import datetime as D,math,random
+def contrib():
+    if os.getenv('FAKE'):
+        random.seed(3);d=D.date(2026,12,14)-D.timedelta(364);return [(d+D.timedelta(i),random.choice([0,0,0,1,2,4,7,11])) for i in range(365)]
+    r=get('https://github-contributions-api.jogruber.de/v4/Jidnyasa-P?y=last')
+    try: return [(D.date.fromisoformat(x['date']),x['count']) for x in json.loads(r)['contributions']]
+    except Exception: pass
+    if os.getenv('GH_TOKEN'):
+        q='{user(login:"Jidnyasa-P"){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}'
+        try:
+            rq=U.Request('https://api.github.com/graphql',json.dumps({'query':q}).encode(),{'Authorization':'Bearer '+os.environ['GH_TOKEN'],'User-Agent':'profile'})
+            w=json.loads(U.urlopen(rq,timeout=30).read())['data']['user']['contributionsCollection']['contributionCalendar']['weeks']
+            return [(D.date.fromisoformat(x['date']),x['contributionCount']) for k in w for x in k['contributionDays']]
+        except Exception as e: print('graphql',e)
+def graph():
+    d=contrib()
+    if not d:
+        if not os.path.exists('assets/graph.svg'): svg('graph',720,150,'Contribution graph, waiting for first workflow run',T(360,82,'Your real contribution graph appears after the first workflow run.',22,'#E5B5C7',extra='text-anchor="middle"'))
+        return
+    d.sort(); first=d[0][0]; off=(first.weekday()+1)%7; n=(len(d)+off+6)//7; pitch=(720-50-30)/n; c=pitch-2.6
+    cols=['#2b1420','#5a1d3a','#8a2a57','#C77B9B','#F8F0F3']; m=max(max(x[1] for x in d),1); tot=sum(x[1] for x in d)
+    lv=lambda v:0 if v==0 else min(4,math.ceil(4*v/m))
+    wk={}
+    for k,(dt,v) in enumerate(d):
+        w,r=divmod(k+off,7); wk.setdefault(w,'')
+        wk[w]+=f'<rect x="{50+w*pitch:.1f}" y="{100+r*pitch:.1f}" width="{c:.1f}" height="{c:.1f}" rx="2.4" fill="{cols[lv(v)]}"/>'
+    g=''.join(f'<g class="w" style="animation-delay:{w*.09:.2f}s">{x}</g>' for w,x in wk.items())
+    lab='';last=-9
+    for k,(dt,v) in enumerate(d):
+        w=(k+off)//7
+        if dt.day<=7 and (k==0 or d[k-1][0].month!=dt.month) and w-last>=3 and w<n-2: lab+=T(50+w*pitch,92,dt.strftime('%b'),15,'#E5B5C7'); last=w
+    days=''.join(T(8,100+r*pitch+c-1,t,14,'#C77B9B') for r,t in((1,'Mon'),(3,'Wed'),(5,'Fri')))
+    leg=T(50,222,'Less',14,'#C77B9B')+''.join(f'<rect x="{82+i*17}" y="{210}" width="12" height="12" rx="2.4" fill="{cl}"/>' for i,cl in enumerate(cols))+T(176,222,'More',14,'#C77B9B')
+    rng=f"{d[0][0]:%b %Y} to {d[-1][0]:%b %Y}"
+    svg('graph',720,250,f'GitHub contribution graph: {tot} contributions from {rng}',f'<style>.w{{animation:w 7s ease-in-out infinite}}@keyframes w{{50%{{opacity:.55}}}}</style>'+T(34,52,f'{tot:,} contributions',34,f=SER)+T(686,48,rng,17,'#E5B5C7',extra='text-anchor="end"')+lab+days+g+leg+T(686,222,'Public activity, straight from GitHub',14,'#C77B9B',extra='text-anchor="end"'))
+graph()
+# finale
+random.seed(7); pts=[(40+i*40+random.randint(-10,10),330+random.randint(-22,22)) for i in range(18)]
+net=''.join(f'<path d="M{a[0]} {a[1]}L{b[0]} {b[1]}" stroke="#C77B9B" stroke-opacity=".35"/>' for a,b in zip(pts,pts[1:]))+''.join(f'<path d="M{pts[i][0]} {pts[i][1]}L{pts[i+3][0]} {pts[i+3][1]}" stroke="#701A3D" stroke-opacity=".6"/>' for i in range(0,15,2))
+nd=''.join(f'<circle class="p" style="animation-delay:{i*.23:.2f}s" cx="{x}" cy="{y}" r="{4 if i%4==0 else 2.6}" fill="#E5B5C7"/>' for i,(x,y) in enumerate(pts))
+sg='<linearGradient id="fs" gradientUnits="userSpaceOnUse" x1="0" x2="360" spreadMethod="reflect"><stop stop-color="#F8F0F3"/><stop offset=".5" stop-color="#C77B9B"/><stop offset="1" stop-color="#F8F0F3"/><animateTransform attributeName="gradientTransform" type="translate" from="0" to="720" dur="6s" repeatCount="indefinite"/></linearGradient>'
+sig='<path pathLength="1000" class="c" d="M40 262C90 232 120 292 170 262S250 232 300 262S380 292 430 262S520 236 560 262S640 280 680 258" fill="none" stroke="#F8F0F3" stroke-width="2.4"/><path d="M40 262C90 232 120 292 170 262S250 232 300 262S380 292 430 262S520 236 560 262S640 280 680 258" fill="none" stroke="#701A3D" stroke-width="1.5"/>'
+svg('footer',720,400,'Make it work. Then make it explain itself. Jidnyasa Patil.',sg+net+nd+sig
+ +T(360,70,'LET’S BUILD',17,'#C77B9B',extra='text-anchor="middle" letter-spacing="6"')
+ +T(360,142,'Make it work.',72,'url(#fs)',SER,'text-anchor="middle"')+T(360,214,'Then make it explain itself.',72,'url(#fs)',SER,'text-anchor="middle" font-style="italic"')
+ +T(360,372,'Jidnyasa Patil  ·  AI/ML and full-stack developer',16,'#E5B5C7',extra='text-anchor="middle"'))
 if not os.path.exists('assets/snake.svg'): svg('snake',720,150,'Contribution snake, waiting for first workflow run',T(360,82,'The snake wakes up after the first workflow run.',22,'#E5B5C7',extra='text-anchor="middle"'))
 
 G='https://github.com/';ME=G+'Jidnyasa-P/'
@@ -136,7 +181,7 @@ parts=[img('hero'),social,img('h-work'),
  A(G+'search?q=author%3AJidnyasa-P+is%3Apr+is%3Amerged+-user%3AJidnyasa-P&type=pullrequests','oss'),
  A(prs('uditt490-pixel/YuvaHub'),'yuva'),A(G+'nandinigoyaldev/Open-Source-Contribution-Atelier/pull/1658','atelier'),A(G+'TravellersMeet/travellers/pull/333','travel'),
  bar('m',[('CryptoViz PRs',prs('csxark/CryptoViz'),None),('SSRF security PRs',prs('Ganesh-403/semantic-plagiarism-detector'),None)]),
- img('wins'),img('toolkit'),img('h-graph'),img('snake'),img('footer')]
+ img('wins'),img('toolkit'),img('h-graph'),img('graph'),img('snake'),img('footer'),bar('f',[('Say hello','mailto:jidnyasapatil019@gmail.com',None),('LinkedIn','https://www.linkedin.com/in/jidnyasa-patil-02a668344',None),('Portfolio','https://jidnyasapatil.cv',None)])]
 if '--readme' in sys.argv: open('README.md','w').write('<p align="center">\n'+''.join(x+'\n' for x in parts)+'\n</p>\n')
 else:
     pass

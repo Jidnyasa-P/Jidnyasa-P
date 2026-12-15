@@ -15,8 +15,10 @@
 <a href="https://github.com/csxark/CryptoViz/pulls?q=is%3Apr+is%3Amerged+author%3AJidnyasa-P"><img src="assets/b-m-0.svg" width="50%" align="top" alt="CryptoViz PRs"></a><a href="https://github.com/Ganesh-403/semantic-plagiarism-detector/pulls?q=is%3Apr+is%3Amerged+author%3AJidnyasa-P"><img src="assets/b-m-1.svg" width="50%" align="top" alt="SSRF security PRs"></a>
 <img src="assets/wins.svg" width="100%" align="top" alt="9 hackathon wins: 3 national-level, 1 international">
 <img src="assets/toolkit.svg" width="100%" align="top" alt="Toolkit: Languages: Python, TypeScript, JavaScript, C, C++, Java, SQL; Product: HTML, CSS, React, Node.js, FastAPI; AI and data: TensorFlow, scikit-learn, OpenCV, NumPy, Pandas, Jupyter; Cloud and tools: AWS, Firebase, MongoDB, Supabase, Git, GitHub. Retrieval and LLMs: Qdrant, Neo4j, Gemini, Groq, Tavily.">
-<img src="assets/h-graph.svg" width="100%" align="top" alt="Commit trail. My real contribution graph, eaten daily">
+<img src="assets/h-graph.svg" width="100%" align="top" alt="Commit trail. Public GitHub activity over the last 12 months, refreshed daily">
+<img src="assets/graph.svg" width="100%" align="top" alt="Contribution graph, waiting for first workflow run">
 <img src="assets/snake.svg" width="100%" align="top" alt="">
-<img src="assets/footer.svg" width="100%" align="top" alt="Make it work. Then make it explain itself.">
+<img src="assets/footer.svg" width="100%" align="top" alt="Make it work. Then make it explain itself. Jidnyasa Patil.">
+<a href="mailto:jidnyasapatil019@gmail.com"><img src="assets/b-f-0.svg" width="33.3%" align="top" alt="Say hello"></a><a href="https://www.linkedin.com/in/jidnyasa-patil-02a668344"><img src="assets/b-f-1.svg" width="33.3%" align="top" alt="LinkedIn"></a><a href="https://jidnyasapatil.cv"><img src="assets/b-f-2.svg" width="33.3%" align="top" alt="Portfolio"></a>
 
 </p>

@@ -14,7 +14,8 @@ jobs:
       - uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
-          outputs: assets/snake.svg?color_snake=#F8F0F3&color_dots=#2a101c,#451126,#701A3D,#C77B9B,#E5B5C7
+          outputs: assets/snake.svg?color_snake=#F8F0F3&color_dots=#2b1420,#5a1d3a,#8a2a57,#C77B9B,#F8F0F3
+      - run: sed -i '0,/<svg[^>]*>/s//&<rect x="-5000" y="-5000" width="10000" height="10000" fill="#10070C"\/>/' assets/snake.svg
       - run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
